@@ -218,22 +218,34 @@ template<typename T, T eValue>
 constexpr
 StringView GetEnumName()
 {
+template<typename T, T eValue>
+constexpr StringView GetEnumName()
+{
     #if defined(_MSC_VER)
     // ------------------------------
     // struct StringView __cdecl GetEnumName<enum Option,Zero>(void)
-    // 012345678901234567890123456789012345678901234567890
-    // 0         1         2         3         4         5
-
-    return { __FUNCSIG__ + strchr_index_constexpr(__FUNCSIG__, ',') + 1,
+    return {__FUNCSIG__ + strchr_index_constexpr(__FUNCSIG__, ',') + 1,
             strchr_index_constexpr(__FUNCSIG__ + strchr_index_constexpr(__FUNCSIG__, ',') + 1, '>')};
-    #else
+
+    #elif defined(__clang__)
+    // StringView GetEnumName() [T = Option, eValue = Zero]
+    // , eValue = Zero]
+    // 0123456789012345
+    // 0         1
+    return {__PRETTY_FUNCTION__ + strchr_index_constexpr(__PRETTY_FUNCTION__, ',') + 11,
+            strchr_index_constexpr(__PRETTY_FUNCTION__ + strchr_index_constexpr(__PRETTY_FUNCTION__, ',') + 11, ']')};
+
+    #elif defined(__GNUC__)
     // constexpr StringView GetEnumName() [with T = Color; T eValue = Color::Red]
     // "; T eValue = "
     // 012345678901234
 
-    return {__PRETTY_FUNCTION__  + strchr_index_constexpr(__PRETTY_FUNCTION__ , ';') + 13,
-            strchr_index_constexpr(__PRETTY_FUNCTION__  + strchr_index_constexpr(__PRETTY_FUNCTION__ , ';') + 13, ']')};
+    return {__PRETTY_FUNCTION__ + strchr_index_constexpr(__PRETTY_FUNCTION__, ';') + 13,
+            strchr_index_constexpr(__PRETTY_FUNCTION__ + strchr_index_constexpr(__PRETTY_FUNCTION__, ';') + 13, ']')};
+    #else
+    #error "Not implemented"
     #endif
+}
 }
 
 } // namespace details

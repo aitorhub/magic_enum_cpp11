@@ -215,10 +215,6 @@ constexpr const char* strrchr_constexpr(const char* str, char c)
 }
 
 template<typename T, T eValue>
-constexpr
-StringView GetEnumName()
-{
-template<typename T, T eValue>
 constexpr StringView GetEnumName()
 {
     #if defined(_MSC_VER)
@@ -245,7 +241,6 @@ constexpr StringView GetEnumName()
     #else
     #error "Not implemented"
     #endif
-}
 }
 
 } // namespace details

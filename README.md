@@ -14,10 +14,17 @@ macros in the enumeration definition, or external code generation.
 - Works with `enum` and `enum class`.
 - Supports negative, explicit, and sparse enumeration values.
 - Generates an `std::map` from enumeration value to name.
-- Easy integration: copy one header into your project.
+- Header-Only: just copy one header into your project.
 - Compatible with GCC, clang and MSVC
 
 Try it on the [Compiler Explorer](https://godbolt.org/z/bds8zYE7f)!
+
+
+## Requirements
+
+- C++11 or later
+- GCC >= 9.1
+- No third-party libraries.
 
 ## Installation
 
@@ -147,11 +154,6 @@ myPropertyList: key: 6 value: PowerOff
 
 Just write  ENUM_MAP_DECLARE() and the first argument instance a std::map<EnumType, std::string> with the name provided.
 If you want to use it as function, first register with ENUM_MAP_FUNCTION() and then you can use `MagicEnum::GetMagicEnumMap<T>()`.
-
-## Requirements
-
-- C++11 or later.
-- No third-party libraries.
 
 ## License
 
